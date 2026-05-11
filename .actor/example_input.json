@@ -1,0 +1,6 @@
+{
+    "maxItems": 10,
+    "fetchDealDetails": true,
+    "sort": "popular",
+    "category": ""
+}

@@ -1,0 +1,99 @@
+{
+    "title": "AppSumo Deals Scraper",
+    "description": "Scrape deals, products, and reviews from AppSumo.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "description": "AppSumo URLs to scrape. Supports deal pages (/products/slug/), category pages (/software/marketing-sales/), and browse pages (/software/). Leave empty to scrape all current deals.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "title": "URL",
+                        "description": "AppSumo URL"
+                    }
+                },
+                "required": ["url"]
+            },
+            "editor": "requestQueueSources"
+        },
+        "searchQuery": {
+            "title": "Search Query",
+            "description": "Search for specific deals by keyword (e.g. 'email marketing', 'CRM'). Ignored if startUrls is provided.",
+            "type": "string",
+            "editor": "textfield"
+        },
+        "category": {
+            "title": "Category",
+            "description": "Filter deals by category. Only used when no startUrls or searchQuery is provided.",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "",
+                "marketing-sales",
+                "design",
+                "development-it",
+                "productivity",
+                "finance",
+                "customer-support",
+                "analytics",
+                "hr-recruiting",
+                "social-media",
+                "ecommerce",
+                "education",
+                "communication"
+            ],
+            "enumTitles": [
+                "All Categories",
+                "Marketing & Sales",
+                "Design",
+                "Development & IT",
+                "Productivity",
+                "Finance",
+                "Customer Support",
+                "Analytics",
+                "HR & Recruiting",
+                "Social Media",
+                "E-Commerce",
+                "Education",
+                "Communication"
+            ],
+            "default": ""
+        },
+        "sort": {
+            "title": "Sort Order",
+            "description": "How to sort deals when browsing.",
+            "type": "string",
+            "editor": "select",
+            "enum": ["recommended", "popular", "new"],
+            "enumTitles": ["Recommended", "Popular", "New"],
+            "default": "recommended"
+        },
+        "fetchDealDetails": {
+            "title": "Fetch Full Deal Details",
+            "description": "Fetch detailed information for each deal (plans, features, FAQs, full review breakdown). Slower but much more data.",
+            "type": "boolean",
+            "default": true
+        },
+        "maxReviews": {
+            "title": "Max Reviews per Deal",
+            "description": "Maximum number of reviews to scrape per deal. Set to 0 to skip reviews. Only used when fetchDealDetails is true.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0
+        },
+        "maxItems": {
+            "title": "Max Deals",
+            "description": "Maximum number of deals to scrape. Set to 0 for all deals.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 100
+        }
+    }
+}

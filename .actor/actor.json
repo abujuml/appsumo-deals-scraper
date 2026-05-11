@@ -1,0 +1,12 @@
+{
+    "name": "appsumo-deals-scraper",
+    "title": "Awesome AppSumo Deals Scraper",
+    "description": "Scrape deals, products, pricing plans, reviews, and detailed information from AppSumo. Get Lifetime Deal data with pricing tiers, ratings, categories, alternatives, and more.",
+    "version": "1.0",
+    "actorSpecification": 1,
+    "isPublic": false,
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "output": "./output_schema.json"
+}
