@@ -59,6 +59,13 @@ def _parse_deal_summary(deal: dict) -> dict:
     highlights = deal.get("story_highlights", [])
     highlight_texts = [h.get("highlight", "") for h in highlights if h.get("highlight")]
 
+    def _safe_taxonomy(tax, key):
+        val = tax.get(key, {})
+        if not val:
+            return ""
+        sv = val.get("search_values", [])
+        return sv[0] if sv else ""
+
     return {
         "id": deal.get("id"),
         "name": deal.get("public_name", ""),
@@ -71,9 +78,9 @@ def _parse_deal_summary(deal: dict) -> dict:
         "plusDiscountPrice": deal.get("plus_discount_price"),
         "averageRating": review.get("average_rating"),
         "reviewCount": review.get("review_count", 0),
-        "category": taxonomy.get("category", {}).get("search_values", [""])[0] if taxonomy.get("category") else "",
-        "subcategory": taxonomy.get("subcategory", {}).get("search_values", [""])[0] if taxonomy.get("subcategory") else "",
-        "group": taxonomy.get("group", {}).get("search_values", [""])[0] if taxonomy.get("group") else "",
+        "category": _safe_taxonomy(taxonomy, "category"),
+        "subcategory": _safe_taxonomy(taxonomy, "subcategory"),
+        "group": _safe_taxonomy(taxonomy, "group"),
         "alternativeTo": attrs.get("alternative_to", []),
         "integrations": attrs.get("integrations", []),
         "bestFor": attrs.get("best_for", []),
