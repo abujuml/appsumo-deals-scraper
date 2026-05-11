@@ -19,7 +19,7 @@
                 },
                 "required": ["url"]
             },
-            "editor": "requestQueueSources"
+            "editor": "requestListSources"
         },
         "searchQuery": {
             "title": "Search Query",

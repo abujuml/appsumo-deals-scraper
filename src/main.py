@@ -12,6 +12,21 @@ from apify import Actor
 
 from scraper import AppSumoClient
 
+
+def _clean_none(d: dict) -> dict:
+    """Remove None values and empty lists/dicts from output to prevent schema validation errors."""
+    cleaned = {}
+    for k, v in d.items():
+        if v is None:
+            continue
+        if isinstance(v, list) and len(v) == 0:
+            continue
+        if isinstance(v, dict) and len(v) == 0:
+            continue
+        cleaned[k] = v
+    return cleaned
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -50,7 +65,7 @@ async def main() -> None:
                             deal = _parse_detail_as_summary(detail)
                             if fetch_details:
                                 deal = _merge_detail(deal, detail)
-                            await Actor.push_data(deal)
+                            await Actor.push_data(_clean_none(deal))
                             pushed += 1
 
                             if max_reviews > 0 and detail.get("id"):
@@ -72,7 +87,7 @@ async def main() -> None:
                                     deal = _merge_detail(deal, detail)
                                 await asyncio.sleep(0.3)
 
-                            await Actor.push_data(deal)
+                            await Actor.push_data(_clean_none(deal))
                             pushed += 1
 
                             if max_reviews > 0 and deal.get("id"):
@@ -93,7 +108,7 @@ async def main() -> None:
                             deal = _merge_detail(deal, detail)
                         await asyncio.sleep(0.3)
 
-                    await Actor.push_data(deal)
+                    await Actor.push_data(_clean_none(deal))
                     pushed += 1
 
                     if max_reviews > 0 and deal.get("id"):
@@ -116,7 +131,7 @@ async def main() -> None:
                             deal = _merge_detail(deal, detail)
                         await asyncio.sleep(0.3)
 
-                    await Actor.push_data(deal)
+                    await Actor.push_data(_clean_none(deal))
                     pushed += 1
 
                     if max_reviews > 0 and deal.get("id"):
@@ -133,7 +148,6 @@ def _parse_detail_as_summary(detail: dict) -> dict:
     from scraper import _parse_deal_summary
 
     # Build a minimal browse-like deal dict from the detail data
-    # so _parse_deal_summary can work
     browse_deal = {
         "id": detail.get("id"),
         "public_name": detail.get("public_name", ""),
@@ -172,4 +186,4 @@ async def _push_reviews(client: AppSumoClient, deal_id: int, max_reviews: int):
     reviews = await client.fetch_reviews(deal_id, max_reviews=max_reviews)
     for review in reviews:
         review["_type"] = "review"
-        await Actor.push_data(review)
+        await Actor.push_data(_clean_none(review))
